@@ -40,7 +40,10 @@ jobs:
           branch: mojo/26.2
           name: mesa-aar
           path: app_mojo/libs
-
+      - name: Use Hotfix 2 shader libraries
+        run: |
+          curl -fL -o app_mojo/libs/shaderc.aar https://raw.githubusercontent.com/MojoLauncher/MojoLauncher/justicia-h2/app_mojo/libs/shaderc.aar
+          curl -fL -o app_mojo/libs/spvc.aar https://raw.githubusercontent.com/MojoLauncher/MojoLauncher/justicia-h2/app_mojo/libs/spvc.aar
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.14.5"
